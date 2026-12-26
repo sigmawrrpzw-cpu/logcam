@@ -1,4 +1,4 @@
-# LogCam test plan: iPhone 11
+# Log Dash test plan: iPhone 11
 
 Tick each item. Write down anything that fails (a screenshot plus a short note) so it can be fixed in the next build.
 
@@ -6,9 +6,9 @@ Tick each item. Write down anything that fails (a screenshot plus a short note) 
 
 - [x] `py tools\make_luts.py` writes 3 LUTs.
 - [x] `tools\roundtrip_test.ps1`:
-  - 10-bit LogCam → 709 ≈ 60 dB
-  - 8-bit LogCam → 709 ≈ 56 dB, the same as plain 8-bit
-- [x] `tools\logcam_to_709.ps1` converts a test clip, including from a path with spaces.
+  - 10-bit Log Dash → 709 ≈ 60 dB
+  - 8-bit Log Dash → 709 ≈ 56 dB, the same as plain 8-bit
+- [x] `tools\logdash_to_709.ps1` converts a test clip, including from a path with spaces.
 - [ ] GitHub Actions build is green and the `.ipa` downloads.
 
 ## 1. Install and launch
@@ -30,10 +30,10 @@ Tick each item. Write down anything that fails (a screenshot plus a short note) 
 For each of 1080p 24/25/30 and 4K 24/25/30:
 
 - [ ] Record 30 s. The top bar shows the format, and the timer runs.
-- [ ] Stop. You see "Saved LogCam_….mov" with **no "dropped frames"** warning.
+- [ ] Stop. You see "Saved LogDash_….mov" with **no "dropped frames"** warning.
 - [ ] On the PC:
   ```
-  ffprobe -v error -show_entries stream=codec_name,pix_fmt,width,height,r_frame_rate,bit_rate,color_transfer -of compact LogCam_xxx.mov
+  ffprobe -v error -show_entries stream=codec_name,pix_fmt,width,height,r_frame_rate,bit_rate,color_transfer -of compact LogDash_xxx.mov
   ```
   Check that the frame rate is exact (e.g. 25/1), the size is right, the bitrate is close to the setting, and there's a `pcm_s24le` audio stream.
 - [ ] 4K at 120 Mbps for **5 minutes**: no dropped frames, no crash. Note how warm the phone gets, and whether "Apple video HDR" has to be off to keep 30 fps.
@@ -61,18 +61,18 @@ For each of 1080p 24/25/30 and 4K 24/25/30:
 
 ## 5. LUT and grading (the important bit)
 
-Shoot the same scene twice: **stock Camera app** and **LogCam**. Use a tripod, the same framing, a bright window plus a dark corner, a face, and something saturated.
+Shoot the same scene twice: **stock Camera app** and **Log Dash**. Use a tripod, the same framing, a bright window plus a dark corner, a face, and something saturated.
 
 - [ ] **Resolve:**
-  - The LogCam clip + `LogCam_to_Rec709_65` LUT looks **almost identical to the LogCam 709 preview**, and very close to the stock camera's look.
+  - The Log Dash clip + `LogDash_to_Rec709_65` LUT looks **almost identical to the Log Dash 709 preview**, and very close to the stock camera's look.
   - If it's too contrasty or washed out, check Clip Attributes → Data Levels. It should be Auto/Video.
-- [ ] **ffmpeg:** `tools\logcam_to_709.ps1` output matches the Resolve result.
+- [ ] **ffmpeg:** `tools\logdash_to_709.ps1` output matches the Resolve result.
 - [ ] **Banding check:**
-  - Push a blue sky +1 stop of contrast in Resolve, LogCam vs stock.
-  - Note whether LogCam (8-bit) bands more, less, or the same.
+  - Push a blue sky +1 stop of contrast in Resolve, Log Dash vs stock.
+  - Note whether Log Dash (8-bit) bands more, less, or the same.
 - [ ] **Shadow check:**
   - Lift a dark corner 2 stops on both clips.
-  - LogCam at high bitrate should show less blocking. Note whether it does.
+  - Log Dash at high bitrate should show less blocking. Note whether it does.
 - [ ] **Highlight check:** with highlight protect on, the window should keep more detail than the stock camera's auto exposure, at the cost of a bit more shadow noise.
 
 ## 6. Robustness
@@ -91,4 +91,4 @@ Paste this into the chat for the next round of fixes:
 - the highest clean bitrate at 4K
 - whether there's orientation or flip trouble
 - the banding/shadow verdict
-- any crash, with the time it happened (Settings → Privacy → Analytics Data → LogCam-… crash logs)
+- any crash, with the time it happened (Settings → Privacy → Analytics Data → LogDash-… crash logs)

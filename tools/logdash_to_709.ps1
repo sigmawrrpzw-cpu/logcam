@@ -1,5 +1,5 @@
-# Converts a LogCam clip to normal Rec.709 with ffmpeg (for the ffmpeg edit pipeline).
-#   powershell -ExecutionPolicy Bypass -File tools\logcam_to_709.ps1 -In "LogCam_20261030_120000.mov"
+# Converts a LogDash clip to normal Rec.709 with ffmpeg (for the ffmpeg edit pipeline).
+#   powershell -ExecutionPolicy Bypass -File tools\logdash_to_709.ps1 -In "LogDash_20261030_120000.mov"
 #   add -Out "x.mp4" to name the result, -TenBit to keep a 10-bit HEVC master instead of 8-bit H.264
 param(
     [Parameter(Mandatory = $true)][string]$In,
@@ -7,7 +7,7 @@ param(
     [switch]$TenBit
 )
 $ErrorActionPreference = "Stop"
-$lut = (Join-Path (Split-Path $PSScriptRoot -Parent) "luts\LogCam_to_Rec709_65.cube")
+$lut = (Join-Path (Split-Path $PSScriptRoot -Parent) "luts\LogDash_to_Rec709_65.cube")
 # lut3d wants forward slashes and an escaped drive colon: C\:/Users/...
 $lutArg = ($lut -replace '\\', '/') -replace '^([A-Za-z]):', '$1\:'
 if (-not $Out) { $Out = [IO.Path]::ChangeExtension($In, $null).TrimEnd('.') + "_709" + ($(if ($TenBit) { ".mov" } else { ".mp4" })) }

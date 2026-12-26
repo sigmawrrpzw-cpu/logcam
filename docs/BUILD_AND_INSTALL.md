@@ -1,11 +1,11 @@
-# Build and install LogCam from Windows 11 (no Mac)
+# Build and install Log Dash from Windows 11 (no Mac)
 
 ## The plan, and why
 
 iOS apps can only be compiled with Xcode, which only runs on macOS. GitHub gives you **macOS machines in the cloud** through GitHub Actions. They build the app with code signing turned off, and you download an **unsigned `.ipa`**. On Windows, **Sideloadly** signs that `.ipa` with a **free Apple ID** and installs it over USB.
 
 ```
-your PC ──git push──▶ GitHub repo ──Actions (macos-15 runner)──▶ LogCam-unsigned.ipa
+your PC ──git push──▶ GitHub repo ──Actions (macos-15 runner)──▶ LogDash-unsigned.ipa
                                                                       │ download
 your PC: Sideloadly + free Apple ID ──USB──▶ iPhone 11 (app works for 7 days, then re-sign)
 ```
@@ -30,12 +30,12 @@ your PC: Sideloadly + free Apple ID ──USB──▶ iPhone 11 (app works for 
    cd "path\to\logcam"
    git init -b main
    git add .
-   git commit -m "LogCam first version"
+   git commit -m "Log Dash first version"
    git remote add origin https://github.com/<you>/logcam.git
    git push -u origin main
    ```
 3. The push starts **Actions → Build unsigned IPA**. It takes about 5–10 minutes. You can also start it by hand with **Run workflow**.
-4. When it goes green, open the run and download the **LogCam-unsigned-ipa** artifact. That's a zip containing `LogCam-unsigned.ipa`, so unzip it.
+4. When it goes green, open the run and download the **LogDash-unsigned-ipa** artifact. That's a zip containing `LogDash-unsigned.ipa`, so unzip it.
 5. If it goes red, download the **build-log** artifact and send me the `error:` lines. I wrote the Swift code without being able to compile it, so a few fix-up rounds is normal.
 
 ## 2. Prepare Windows and the iPhone (once)
@@ -46,18 +46,18 @@ your PC: Sideloadly + free Apple ID ──USB──▶ iPhone 11 (app works for 
 
 ## 3. Sign and install (do this every 7 days)
 
-1. Open Sideloadly. Drag `LogCam-unsigned.ipa` in, choose your iPhone, and type your **Apple ID email**.
+1. Open Sideloadly. Drag `LogDash-unsigned.ipa` in, choose your iPhone, and type your **Apple ID email**.
    - A spare or secondary Apple ID is fine and safer: Sideloadly sends the login to Apple to create a free signing certificate.
 2. Click **Start** and enter the password or 2FA code when Apple asks. Sideloadly gets a 7-day certificate and installs the app.
 3. On the iPhone, go to Settings → General → **VPN & Device Management**, tap your Apple ID → **Trust**.
-4. Open LogCam and allow Camera, Microphone and Photos.
+4. Open Log Dash and allow Camera, Microphone and Photos.
 5. **After 7 days** the app stops launching. Your clips are safe. Plug in and press Start in Sideloadly again with the same `.ipa`: no rebuild, and the data is kept.
 
 ## 4. Getting clips onto the PC
 
 Any of these works:
 
-- **USB:** iTunes / Apple Devices → your iPhone → **Files** → LogCam → drag the `.mov` files out.
+- **USB:** iTunes / Apple Devices → your iPhone → **Files** → Log Dash → drag the `.mov` files out.
 - **Photos:** if "Also save to Photos" is on, plug in and use Windows Photos import, or `DCIM` in File Explorer.
 - **Files app → AirDrop/iCloud Drive:** fine for short clips.
 

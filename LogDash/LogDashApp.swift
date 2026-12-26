@@ -1,7 +1,7 @@
 import SwiftUI
 
 @main
-struct LogCamApp: App {
+struct LogDashApp: App {
     var body: some Scene {
         WindowGroup {
             ContentView()

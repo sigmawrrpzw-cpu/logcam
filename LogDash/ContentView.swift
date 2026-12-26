@@ -199,10 +199,10 @@ struct SettingsView: View {
                 Section {
                     Toggle("Also save to Photos", isOn: $cam.saveToPhotos)
                 } footer: {
-                    Text("Clips are always kept in Files → On My iPhone → LogCam. LogCam \(Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "")")
+                    Text("Clips are always kept in Files → On My iPhone → Log Dash. Log Dash \(Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "")")
                 }
             }
-            .navigationTitle("LogCam")
+            .navigationTitle("Log Dash")
             .toolbar { Button("Done") { dismiss() } }
         }
         .navigationViewStyle(.stack)

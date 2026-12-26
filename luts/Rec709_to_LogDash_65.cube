@@ -1,5 +1,5 @@
-TITLE "Rec709 to LogCam-L (test only)"
-# LogCam-L  K=40.0 BLACK=0.035 WHITE=0.97
+TITLE "Rec709 to LogDash-L (test only)"
+# LogDash-L  K=40.0 BLACK=0.035 WHITE=0.97
 LUT_3D_SIZE 65
 DOMAIN_MIN 0.0 0.0 0.0
 DOMAIN_MAX 1.0 1.0 1.0

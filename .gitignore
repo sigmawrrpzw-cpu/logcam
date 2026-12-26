@@ -1,5 +1,5 @@
-LogCam.xcodeproj/
-LogCam/Info.plist
+LogDash.xcodeproj/
+LogDash/Info.plist
 build/
 Payload/
 *.ipa

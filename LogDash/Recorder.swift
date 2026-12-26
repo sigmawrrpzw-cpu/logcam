@@ -2,7 +2,7 @@ import AVFoundation
 import CoreImage
 import VideoToolbox
 
-/// Writes LogCam frames + mic audio to a .mov with AVAssetWriter. Only ever touched from the video queue.
+/// Writes LogDash frames + mic audio to a .mov with AVAssetWriter. Only ever touched from the video queue.
 final class Recorder {
     enum Codec: String, CaseIterable, Identifiable {
         case hevc10 = "HEVC 10-bit"

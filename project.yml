@@ -1,19 +1,19 @@
-# XcodeGen spec — the GitHub Actions Mac turns this into LogCam.xcodeproj (no Mac needed on your side).
-name: LogCam
+# XcodeGen spec — the GitHub Actions Mac turns this into LogDash.xcodeproj (no Mac needed on your side).
+name: LogDash
 options:
   bundleIdPrefix: com.jsstec
   deploymentTarget:
     iOS: "15.0"
 targets:
-  LogCam:
+  LogDash:
     type: application
     platform: iOS
     sources:
-      - path: LogCam
+      - path: LogDash
     info:
-      path: LogCam/Info.plist
+      path: LogDash/Info.plist
       properties:
-        CFBundleDisplayName: LogCam
+        CFBundleDisplayName: Log Dash
         CFBundleShortVersionString: "0.1.0"
         CFBundleVersion: "1"
         UILaunchScreen: {}
@@ -21,14 +21,14 @@ targets:
         UIStatusBarHidden: true
         UIViewControllerBasedStatusBarAppearance: false
         UISupportedInterfaceOrientations: [UIInterfaceOrientationLandscapeRight]
-        NSCameraUsageDescription: LogCam records flat log-style video.
-        NSMicrophoneUsageDescription: LogCam records sound with your video.
-        NSPhotoLibraryAddUsageDescription: LogCam can save finished clips to Photos.
+        NSCameraUsageDescription: Log Dash records flat log-style video.
+        NSMicrophoneUsageDescription: Log Dash records sound with your video.
+        NSPhotoLibraryAddUsageDescription: Log Dash can save finished clips to Photos.
         UIFileSharingEnabled: true            # clips show up in Files and in Apple Devices / iTunes on Windows
         LSSupportsOpeningDocumentsInPlace: true
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.jsstec.logcam
+        PRODUCT_BUNDLE_IDENTIFIER: com.jsstec.logdash
         TARGETED_DEVICE_FAMILY: "1"
         SWIFT_VERSION: "5.0"
         GENERATE_INFOPLIST_FILE: NO

@@ -1,5 +1,5 @@
 // Runs the app's real curve, frame processor and recorder on a Mac (no camera needed), then
-// decodes the recording and checks it against the LogCam curve. Built by the GitHub workflow.
+// decodes the recording and checks it against the LogDash curve. Built by the GitHub workflow.
 import AVFoundation
 import CoreImage
 

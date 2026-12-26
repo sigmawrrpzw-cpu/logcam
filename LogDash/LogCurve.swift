@@ -1,11 +1,11 @@
 import Foundation
 
-/// LogCam-L curve. Must match tools/logcam_curve.py exactly — the .cube LUTs are generated from that file.
+/// LogDash-L curve. Must match tools/logdash_curve.py exactly — the .cube LUTs are generated from that file.
 /// Rec.709 video value -> approx linear -> log, placed between `black` and `white`.
 enum LogCurve {
     static let k: Float = 40        // log strength
-    static let black: Float = 0.035 // LogCam code for 0
-    static let white: Float = 0.97  // LogCam code for the iPhone's clip point
+    static let black: Float = 0.035 // LogDash code for 0
+    static let white: Float = 0.97  // LogDash code for the iPhone's clip point
     private static let ln1k = log1p(k)
 
     private static func clamp(_ x: Float) -> Float { min(max(x, 0), 1) }
@@ -20,12 +20,12 @@ enum LogCurve {
         return l < 0.018 ? 4.5 * l : 1.099 * pow(l, 0.45) - 0.099
     }
 
-    /// Rec.709 -> LogCam (what the app records)
+    /// Rec.709 -> LogDash (what the app records)
     static func encode(_ v: Float) -> Float {
         black + (white - black) * log1p(k * rec709ToLinear(v)) / ln1k
     }
 
-    /// LogCam -> Rec.709 (what LogCam_to_Rec709.cube does)
+    /// LogDash -> Rec.709 (what LogDash_to_Rec709.cube does)
     static func decode(_ y: Float) -> Float {
         let n = (y - black) / (white - black)
         return linearToRec709(expm1(n * ln1k) / k)

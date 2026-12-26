@@ -1,10 +1,10 @@
-# Builds an UNSIGNED LogCam.ipa on a GitHub-hosted Mac. Download it from the run's "Artifacts",
+# Builds an UNSIGNED LogDash.ipa on a GitHub-hosted Mac. Download it from the run's "Artifacts",
 # then sign + install it from Windows with Sideloadly (see docs/BUILD_AND_INSTALL.md).
 name: Build unsigned IPA
 
 on:
   push:
-    branches: [main]
+    branches: [main, log-dash]
   workflow_dispatch: {}
 
 permissions:
@@ -34,23 +34,23 @@ jobs:
       - name: Build (no code signing)
         run: |
           xcodebuild -version
-          xcodebuild -project LogCam.xcodeproj -target LogCam -configuration Release -sdk iphoneos \
+          xcodebuild -project LogDash.xcodeproj -target LogDash -configuration Release -sdk iphoneos \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build > build.log 2>&1 \
             || { grep -E "error:" build.log | sort -u; tail -20 build.log; exit 1; }
           grep -E "warning:" build.log | sort -u || true
-          test -f build/Release-iphoneos/LogCam.app/LogCam
+          test -f build/Release-iphoneos/LogDash.app/LogDash
 
       - name: Package .ipa
         run: |
           mkdir -p Payload
-          cp -R build/Release-iphoneos/LogCam.app Payload/
-          zip -qry LogCam-unsigned.ipa Payload
-          ls -l LogCam-unsigned.ipa
+          cp -R build/Release-iphoneos/LogDash.app Payload/
+          zip -qry LogDash-unsigned.ipa Payload
+          ls -l LogDash-unsigned.ipa
 
       - uses: actions/upload-artifact@v4
         with:
-          name: LogCam-unsigned-ipa
-          path: LogCam-unsigned.ipa
+          name: LogDash-unsigned-ipa
+          path: LogDash-unsigned.ipa
           retention-days: 30
 
       - uses: actions/upload-artifact@v4
@@ -68,7 +68,7 @@ jobs:
       - name: Record test clips and check them against the curve
         run: |
           mkdir -p test-output
-          swiftc -O tests/main.swift LogCam/LogCurve.swift LogCam/FrameProcessor.swift LogCam/Recorder.swift -o recorder-test
+          swiftc -O tests/main.swift LogDash/LogCurve.swift LogDash/FrameProcessor.swift LogDash/Recorder.swift -o recorder-test
           ./recorder-test test-output
 
       - uses: actions/upload-artifact@v4

@@ -74,8 +74,8 @@ final class CameraController: NSObject, ObservableObject {
     private var device: AVCaptureDevice?
     private let videoOutput = AVCaptureVideoDataOutput()
     private let audioOutput = AVCaptureAudioDataOutput()
-    private let sessionQueue = DispatchQueue(label: "logcam.session")
-    private let videoQueue = DispatchQueue(label: "logcam.video", qos: .userInteractive)
+    private let sessionQueue = DispatchQueue(label: "logdash.session")
+    private let videoQueue = DispatchQueue(label: "logdash.video", qos: .userInteractive)
     private let options = Locked((look: PreviewLook.rec709, zebras: true, level: Float(0.95)))
     private var protectOffset: Float = 0
 
@@ -106,7 +106,7 @@ final class CameraController: NSObject, ObservableObject {
         AVCaptureDevice.requestAccess(for: .video) { video in
             AVCaptureDevice.requestAccess(for: .audio) { audio in
                 guard video else {
-                    DispatchQueue.main.async { self.message = "Camera access is off. Settings → LogCam → Camera." }
+                    DispatchQueue.main.async { self.message = "Camera access is off. Settings → Log Dash → Camera." }
                     return
                 }
                 self.sessionQueue.async {
@@ -344,7 +344,7 @@ final class CameraController: NSObject, ObservableObject {
         let f = DateFormatter()
         f.dateFormat = "yyyyMMdd_HHmmss"
         let docs = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
-        return docs.appendingPathComponent("LogCam_\(f.string(from: Date())).mov")
+        return docs.appendingPathComponent("LogDash_\(f.string(from: Date())).mov")
     }
 
     private static func saveToPhotoLibrary(_ url: URL) {
