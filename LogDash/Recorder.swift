@@ -14,7 +14,10 @@ final class Recorder {
     /// True if this phone has a HARDWARE HEVC Main10 encoder. Not confirmed either way for iPhone 11 (A13) — the test plan checks it.
     static let supportsHEVC10: Bool = {
         var session: VTCompressionSession?
-        let spec = [kVTVideoEncoderSpecification_RequireHardwareAcceleratedVideoEncoder: true] as CFDictionary
+        var spec: CFDictionary?
+        if #available(iOS 17.4, macOS 10.9, *) { // older iOS can't be asked to rule out a slow software encoder
+            spec = [kVTVideoEncoderSpecification_RequireHardwareAcceleratedVideoEncoder: true] as CFDictionary
+        }
         let status = VTCompressionSessionCreate(allocator: nil, width: 1920, height: 1080, codecType: kCMVideoCodecType_HEVC,
                                                 encoderSpecification: spec, imageBufferAttributes: nil,
                                                 compressedDataAllocator: nil, outputCallback: nil, refcon: nil,
