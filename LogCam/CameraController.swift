@@ -300,6 +300,7 @@ final class CameraController: NSObject, ObservableObject {
         let codec = codec, fps = fps, mbps = bitrateMbps
         let url = Self.newClipURL()
         isRecording = true
+        recordSeconds = 0
         recordStart = Date()
         videoQueue.async { [self] in
             do {
