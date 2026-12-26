@@ -1,0 +1,64 @@
+# Builds an UNSIGNED LogCam.ipa on a GitHub-hosted Mac. Download it from the run's "Artifacts",
+# then sign + install it from Windows with Sideloadly (see docs/BUILD_AND_INSTALL.md).
+name: Build unsigned IPA
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash # includes pipefail, so a failed build can't look green
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Build (no code signing)
+        run: |
+          xcodebuild -version
+          xcodebuild -project LogCam.xcodeproj -target LogCam -configuration Release -sdk iphoneos \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build > build.log 2>&1 \
+            || { grep -E "error:" build.log | sort -u; tail -20 build.log; exit 1; }
+          grep -E "warning:" build.log | sort -u || true
+          test -f build/Release-iphoneos/LogCam.app/LogCam
+
+      - name: Package .ipa
+        run: |
+          mkdir -p Payload
+          cp -R build/Release-iphoneos/LogCam.app Payload/
+          zip -qry LogCam-unsigned.ipa Payload
+          ls -l LogCam-unsigned.ipa
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LogCam-unsigned-ipa
+          path: LogCam-unsigned.ipa
+          retention-days: 30
+
+      - name: Test the curve and recorder on the Mac
+        timeout-minutes: 8
+        run: |
+          mkdir -p test-output
+          swiftc -O tests/main.swift LogCam/LogCurve.swift LogCam/FrameProcessor.swift LogCam/Recorder.swift -o recorder-test
+          ./recorder-test test-output
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: logs-and-test-output
+          path: |
+            build.log
+            test-output

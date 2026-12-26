@@ -1,0 +1,8 @@
+LogCam.xcodeproj/
+LogCam/Info.plist
+build/
+Payload/
+*.ipa
+test_out/
+ci-out/
+__pycache__/
